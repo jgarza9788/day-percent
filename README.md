@@ -1,5 +1,13 @@
 # Day Percent
 
+> **Also for [Pollen](https://github.com/noctalia-dev/pollen).** This branch is the Noctalia version; the Pollen version is on the
+> [`pollen` branch](https://github.com/jgarza9788/day-percent/tree/pollen). To install it there:
+>
+> ```sh
+> pollen-msg plugin-source-add jgarza git https://github.com/jgarza9788/pollen-plugins
+> pollen-msg plugin-enable jgarza/day-percent
+> ```
+
 A bar widget that shows how much of the day has passed, from 0% at midnight to 100% at the next midnight, or
 between a start and end time you choose, such as your workday. Pick one of five styles: a bar, ring, pie, filling circle
 or sand timer.
