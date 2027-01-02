@@ -1,4 +1,13 @@
 --!nonstrict
+local FONT_WEIGHTS = { normal = 400, medium = 500, semibold = 600, bold = 700 }
+-- Pollen takes one `font` table where Noctalia had fontSize and fontWeight.
+local function withFont(make, props, ...)
+    if props and (props.fontSize or props.fontWeight) then
+        props.font = { size = props.fontSize, weight = FONT_WEIGHTS[props.fontWeight] or tonumber(props.fontWeight) }
+        props.fontSize, props.fontWeight = nil, nil
+    end
+    return make(props, ...)
+end
 -- Bar widget: how much of the day has passed, from midnight to midnight or
 -- between a custom start and end time.
 -- style = "bar":  a track that fills left to right, or bottom to top on a vertical bar.
@@ -17,7 +26,7 @@ local SLICE = 0.5 -- height of the slices that make up the circle and hourglass
 local rendered = nil
 
 local function cfg(key, default)
-    local v = noctalia.getConfig(key)
+    local v = platform.getConfig(key)
     if v == nil then return default end
     return v
 end
@@ -208,7 +217,7 @@ local function drawText(parts, vertical)
     local lines = vertical and parts or { table.concat(parts, " ") }
     local labels = {}
     for i, line in ipairs(lines) do
-        labels[i] = ui.label({ key = "text-" .. i, text = line, fontSize = 11, color = "on_surface" })
+        labels[i] = withFont(ui.label, { key = "text-" .. i, text = line, fontSize = 11, color = "on_surface" })
     end
     return ui.column({ key = "text", gap = 0, align = "center" }, labels)
 end
@@ -264,7 +273,7 @@ local function render()
     barWidget.render((vertical and ui.column or ui.row)({ gap = 5, align = "center" }, children))
 end
 
-noctalia.setUpdateInterval(3000)
+platform.setUpdateInterval(3000)
 function update() render() end
 
 render()

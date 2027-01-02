@@ -1,5 +1,8 @@
 # Day Percent
 
+> This is the version for [Pollen](https://github.com/noctalia-dev/pollen). For Noctalia, use the
+> [`main` branch](https://github.com/jgarza9788/day-percent/tree/main). The screenshots were taken on Noctalia.
+
 A bar widget that shows how much of the day has passed, from 0% at midnight to 100% at the next midnight, or
 between a start and end time you choose, such as your workday. Pick one of five styles: a bar, ring, pie, filling circle
 or sand timer.
@@ -16,28 +19,30 @@ or sand timer.
 Add the **Day Percent** widget (`jgarza/day-percent:widget`) to a bar section in Settings. It works on horizontal and
 vertical bars. Hover over it to see the percentage and the time left, or when your hours start or ended.
 
-Change the options in the widget's settings, or from a terminal:
+Change the options in the widget's settings, or in `~/.config/pollen/config.toml`:
 
-```sh
-noctalia msg config-set 'widget."jgarza/day-percent:widget".style' '"ring"'
-noctalia msg config-set 'widget."jgarza/day-percent:widget".text' '"time_left"'
+```toml
+[widget.day_percent]
+type = "jgarza/day-percent:widget"
+style = "ring"
+text = "time_left"
 ```
 
 ### Install
 
-Add my plugin source once, then enable the plugin. Noctalia keeps it up to date.
+Add my plugin source once, then enable the plugin. Pollen keeps it up to date.
 
 ```sh
-noctalia msg plugins source add jgarza git https://github.com/jgarza9788/noctalia-plugins
-noctalia msg plugins enable jgarza/day-percent
+pollen-msg plugin-source-add jgarza git https://github.com/jgarza9788/pollen-plugins
+pollen-msg plugin-enable jgarza/day-percent
 ```
 
 To work on the code instead, clone it into a folder for local plugins and add that folder as a source:
 
 ```sh
-git clone https://github.com/jgarza9788/day-percent ~/.local/share/noctalia-plugins/day-percent
-noctalia msg plugins source add local path ~/.local/share/noctalia-plugins
-noctalia msg plugins enable jgarza/day-percent
+git clone -b pollen https://github.com/jgarza9788/day-percent ~/.local/share/pollen-plugins/day-percent
+pollen-msg plugin-source-add local path ~/.local/share/pollen-plugins
+pollen-msg plugin-enable jgarza/day-percent
 ```
 
 ### Screenshots

@@ -1,7 +1,7 @@
 id = "jgarza/day-percent"
 name = "Day Percent"
 version = "1.4.0"
-plugin_api = 55
+plugin_api = 1
 author = "jgarza"
 license = "MIT"
 icon = "hourglass"
